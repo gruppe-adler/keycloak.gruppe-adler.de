@@ -7,7 +7,7 @@
 ##########################################################################
 # Stage 1: fetch the two extension jars from GitHub Packages (Maven)
 ##########################################################################
-FROM maven:3.9-amazoncorretto-25@sha256:1a15a026421093fa86053b17b116ede95acfa28346e5cf3e154943bc01db7119 AS extensions
+FROM maven:3.10.0-amazoncorretto-27@sha256:133af9a34f440022de319cef245e2553071193a03527b296be6a56a364c5d78e AS extensions
 
 WORKDIR /build
 COPY extensions/pom.xml extensions/settings.xml ./

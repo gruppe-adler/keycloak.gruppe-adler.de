@@ -35,6 +35,16 @@ updates:
       interval: "weekly"
     assignees:
       - "TheWillard"
+    ignore:
+      # Dependabot reads "3.9-amazoncorretto-25" as Maven 3.9 with the JDK in
+      # the suffix, so a tag bump would also jump to whatever JDK is newest,
+      # LTS or not (e.g. 3.10.0-amazoncorretto-27). Only take digest updates
+      # of the pinned tag; move Maven / the next Corretto LTS (29) by hand.
+      - dependency-name: "maven"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"

@@ -39,7 +39,7 @@
     <dependency>
       <groupId>de.grad.keycloak.steam</groupId>
       <artifactId>keycloak-steam-idp</artifactId>
-      <version>0.0.10</version>
+      <version>0.0.11</version>
     </dependency>
   </dependencies>
 

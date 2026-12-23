@@ -23,7 +23,7 @@ RUN --mount=type=secret,id=gh_actor \
 ##########################################################################
 # Stage 2: build the Keycloak server with the extensions installed
 ##########################################################################
-FROM quay.io/keycloak/keycloak:26.8.3-0@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222 AS builder
+FROM quay.io/keycloak/keycloak:26.8.4-1@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17 AS builder
 
 COPY --from=extensions /build/target/providers/ /opt/keycloak/providers/
 
@@ -34,7 +34,7 @@ RUN /opt/keycloak/bin/kc.sh build
 ##########################################################################
 # Stage 3: final runtime image
 ##########################################################################
-FROM quay.io/keycloak/keycloak:26.8.3-0@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
+FROM quay.io/keycloak/keycloak:26.8.4-1@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17
 
 COPY --from=builder /opt/keycloak/ /opt/keycloak/
 
